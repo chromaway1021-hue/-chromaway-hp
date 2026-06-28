@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #F7F8F8;
+  color: #222222;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-green-main px-6 py-3 text-sm font-medium text-white transition hover:bg-green-light;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-green-main px-6 py-3 text-sm font-medium text-green-main transition hover:bg-green-pale;
+  }
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-white transition hover:opacity-90;
+  }
+  .section-label {
+    @apply text-xs font-medium uppercase tracking-widest text-green-main;
+  }
+  .section-title {
+    @apply text-2xl font-bold leading-snug text-ink sm:text-3xl;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-sm;
+  }
+}
