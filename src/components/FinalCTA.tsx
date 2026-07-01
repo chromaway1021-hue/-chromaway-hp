@@ -13,7 +13,7 @@ export default function FinalCTA() {
           ホームページ、LINE、予約、保守。<br />デジタルのことは、すべてChromaWayが担当します。
         </p>
         <div style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:14 }}>
-          <a href="mailto:chromaway.1021@gmail.com" style={{ background:'#FFB400', color:'#222', fontWeight:700, fontSize:16, padding:'17px 34px', borderRadius:12, textDecoration:'none', boxShadow:'0 12px 30px rgba(0,0,0,0.2)' }}>
+          <a href="mailto:info@chromaway.jp" style={{ background:'#FFB400', color:'#222', fontWeight:700, fontSize:16, padding:'17px 34px', borderRadius:12, textDecoration:'none', boxShadow:'0 12px 30px rgba(0,0,0,0.2)' }}>
             無料相談する
           </a>
           <a href="#service" style={{ background:'rgba(255,255,255,0.12)', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none', border:'1px solid rgba(255,255,255,0.3)' }}>
