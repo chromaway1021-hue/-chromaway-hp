@@ -1,23 +1,13 @@
-import { footer } from '../data/content'
-
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-100 bg-white py-10">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-green-main text-xs font-bold text-white">C</span>
-            <span className="font-bold text-ink">{footer.company}</span>
-          </div>
-          <div className="flex gap-5">
-            {footer.links.map((l) => (
-              <a key={l.label} href={l.href} className="text-xs text-sub hover:text-ink transition">
-                {l.label}
-              </a>
-            ))}
-          </div>
-          <p className="text-xs text-sub">{footer.copy}</p>
+    <footer style={{ background:'#0E1F18', color:'#9fb0a8', padding:'48px 24px' }}>
+      <div style={{ maxWidth:1120, margin:'0 auto', display:'flex', flexWrap:'wrap', justifyContent:'space-between', alignItems:'center', gap:20 }}>
+        <div style={{ display:'flex', alignItems:'center', gap:9, color:'#fff' }}>
+          <span style={{ width:24, height:24, borderRadius:7, background:'linear-gradient(135deg,#2E7D5B,#4CAF7A)', display:'inline-block' }} />
+          <span style={{ fontWeight:900, fontSize:17 }}>ChromaWay</span>
         </div>
+        <p style={{ margin:0, fontSize:13 }}>店舗のデジタル担当｜HP・LINE・予約管理を月額サポート</p>
+        <p style={{ margin:0, fontSize:12, color:'#6f817a' }}>© 2026 ChromaWay. All rights reserved.</p>
       </div>
     </footer>
   )

@@ -15,13 +15,31 @@ import Steps from './components/Steps'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
+import { industries } from './data/content'
 
 export default function App() {
   return (
-    <>
+    <div style={{ fontFamily:"'Noto Sans JP',sans-serif", color:'#222222', background:'#FFFFFF', lineHeight:1.85, overflowX:'hidden' }}>
       <Header />
       <main>
         <Hero />
+
+        {/* 対応業種バンド */}
+        <section style={{ background:'#fff', borderBottom:'1px solid #f0f2f1', padding:'30px 24px' }}>
+          <div style={{ maxWidth:1120, margin:'0 auto' }}>
+            <p style={{ textAlign:'center', color:'#9aa6a1', fontSize:12.5, fontWeight:700, letterSpacing:'0.1em', margin:'0 0 18px' }}>
+              予約型ビジネスのための、店舗デジタル支援
+            </p>
+            <div style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:10 }}>
+              {industries.map(ind => (
+                <span key={ind} style={{ display:'inline-flex', alignItems:'center', gap:7, background:'#F7F8F8', border:'1px solid #ebeeed', borderRadius:999, padding:'9px 16px', fontSize:13.5, fontWeight:600, color:'#4a564f' }}>
+                  <span style={{ width:6, height:6, borderRadius:'50%', background:'#4CAF7A', display:'inline-block' }} />{ind}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <Problem />
         <Cause />
         <Solution />
@@ -30,8 +48,8 @@ export default function App() {
         <Reservation />
         <LineSection />
         <WebsiteSection />
-        <Voices />
         <Comparison />
+        <Voices />
         <Pricing />
         <Steps />
         <FAQ />
@@ -39,15 +57,11 @@ export default function App() {
       </main>
       <Footer />
 
-      {/* 固定ボトムCTA（スマホのみ） */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-100 bg-white/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
-        <a
-          href="#contact"
-          className="block w-full rounded-full bg-green-main py-3.5 text-center font-bold text-white shadow-lg"
-        >
-          💬 無料相談する
-        </a>
+      {/* スマホ固定CTAバー */}
+      <div className="mob-cta" style={{ display:'none', position:'fixed', bottom:0, left:0, right:0, zIndex:60, background:'rgba(255,255,255,0.94)', backdropFilter:'blur(12px)', borderTop:'1px solid #e6e6e6', padding:'10px 14px', paddingBottom:'calc(10px + env(safe-area-inset-bottom))', gap:10 }}>
+        <a href="#contact" style={{ flex:2, textAlign:'center', background:'#FFB400', color:'#222', fontWeight:700, fontSize:15, padding:14, borderRadius:11, textDecoration:'none' }}>無料相談する</a>
+        <a href="#contact" style={{ flex:1, textAlign:'center', background:'#06C755', color:'#fff', fontWeight:700, fontSize:15, padding:14, borderRadius:11, textDecoration:'none' }}>LINE</a>
       </div>
-    </>
+    </div>
   )
 }

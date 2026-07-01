@@ -1,30 +1,24 @@
 import { useState } from 'react'
-import { faq } from '../data/content'
+import { faqs } from '../data/content'
 
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState(-1)
 
   return (
-    <section id="faq" className="bg-white py-20">
-      <div className="mx-auto max-w-3xl px-5">
-        <p className="section-label mb-3 text-center">{faq.label}</p>
-        <h2 className="section-title mb-12 text-center">{faq.title}</h2>
-        <div className="space-y-3">
-          {faq.items.map((item, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl border border-gray-100 bg-bg-base">
-              <button
-                className="flex w-full items-start justify-between gap-4 p-5 text-left"
-                onClick={() => setOpen(open === i ? null : i)}
-              >
-                <span className="text-sm font-medium text-ink">{item.q}</span>
-                <span className={`shrink-0 text-green-main transition-transform ${open === i ? 'rotate-180' : ''}`}>
-                  ▾
-                </span>
+    <section id="faq" style={{ background:'#fff', padding:'clamp(64px,9vw,108px) 24px' }}>
+      <div style={{ maxWidth:780, margin:'0 auto' }}>
+        <p style={{ textAlign:'center', color:'#2E7D5B', fontWeight:700, fontSize:14, letterSpacing:'0.08em', margin:'0 0 12px' }}>FAQ</p>
+        <h2 style={{ textAlign:'center', fontSize:'clamp(26px,3.6vw,38px)', fontWeight:900, margin:'0 0 44px', letterSpacing:'-0.01em' }}>よくある質問。</h2>
+        <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+          {faqs.map((f, i) => (
+            <div key={i} style={{ background:'#fff', border:'1px solid #ececec', borderRadius:14, overflow:'hidden' }}>
+              <button onClick={() => setOpen(open === i ? -1 : i)}
+                style={{ width:'100%', background:'none', border:'none', cursor:'pointer', textAlign:'left', padding:'20px 22px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:16, fontFamily:'inherit' }}>
+                <span style={{ fontSize:15.5, fontWeight:700, color:'#222', lineHeight:1.6 }}>{f.q}</span>
+                <span style={{ flex:'none', width:26, height:26, borderRadius:'50%', background:'#F7F8F8', color:'#2E7D5B', display:'flex', alignItems:'center', justifyContent:'center', fontSize:18, fontWeight:700, transition:'transform .25s', transform: open === i ? 'rotate(45deg)' : 'rotate(0deg)' }}>+</span>
               </button>
               {open === i && (
-                <div className="border-t border-gray-100 px-5 pb-5 pt-4">
-                  <p className="text-sm leading-relaxed text-sub">{item.a}</p>
-                </div>
+                <div style={{ padding:'0 22px 22px', fontSize:14.5, color:'#555', lineHeight:1.85 }}>{f.a}</div>
               )}
             </div>
           ))}

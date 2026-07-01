@@ -2,44 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: #cdeadd; }
+
+@keyframes tapRipple {
+  0%   { transform: scale(.5); opacity: 0; }
+  25%  { opacity: .6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes tapDot {
+  0%, 72%, 100% { transform: scale(1); }
+  82% { transform: scale(.78); }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Mobile-only classes */
+@media (max-width: 760px) {
+  .mob-cta  { display: flex !important; }
+  .mob-menu { display: flex !important; }
+  .desk-cta { display: none !important; }
 }
 
-body {
-  font-family: 'Noto Sans JP', sans-serif;
-  background-color: #F7F8F8;
-  color: #222222;
-  -webkit-font-smoothing: antialiased;
+/* Hover effects */
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(46,125,91,0.14) !important;
+  border-color: #cfe6da !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-
-#root {
-  width: 100%;
+.voice-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(46,125,91,0.12) !important;
+  transition: transform .22s ease, box-shadow .22s ease;
 }
-
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-green-main px-6 py-3 text-sm font-medium text-white transition hover:bg-green-light;
-  }
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-green-main px-6 py-3 text-sm font-medium text-green-main transition hover:bg-green-pale;
-  }
-  .btn-cta {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-white transition hover:opacity-90;
-  }
-  .section-label {
-    @apply text-xs font-medium uppercase tracking-widest text-green-main;
-  }
-  .section-title {
-    @apply text-2xl font-bold leading-snug text-ink sm:text-3xl;
-  }
-  .card {
-    @apply rounded-2xl bg-white p-6 shadow-sm;
-  }
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(46,125,91,0.12) !important;
+  transition: transform .22s ease, box-shadow .22s ease;
 }

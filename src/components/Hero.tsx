@@ -1,108 +1,61 @@
-import { hero } from '../data/content'
-
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white pt-20">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+    <section style={{ position:'relative', background:'linear-gradient(180deg,#F7F8F8 0%,#FFFFFF 100%)', padding:'clamp(56px,9vw,104px) 24px', overflow:'hidden' }}>
+      <a id="top" />
+      {/* Dot grid */}
+      <div style={{ position:'absolute', inset:0, backgroundImage:'radial-gradient(#d2e2da 1.2px,transparent 1.2px)', backgroundSize:'22px 22px', opacity:0.6, maskImage:'radial-gradient(120% 80% at 50% 20%,#000,transparent 75%)', WebkitMaskImage:'radial-gradient(120% 80% at 50% 20%,#000,transparent 75%)', pointerEvents:'none' }} />
+      {/* Glow circles */}
+      <div style={{ position:'absolute', top:-160, right:-120, width:420, height:420, borderRadius:'50%', background:'radial-gradient(circle,rgba(76,175,122,0.16),transparent 70%)', pointerEvents:'none' }} />
+      <div style={{ position:'absolute', top:-40, left:-110, width:360, height:360, borderRadius:'50%', background:'radial-gradient(circle,rgba(46,125,91,0.12),transparent 70%)', pointerEvents:'none' }} />
+      <div style={{ position:'absolute', top:34, right:'18%', width:64, height:64, borderRadius:18, background:'linear-gradient(135deg,rgba(76,175,122,0.18),rgba(46,125,91,0.08))', transform:'rotate(14deg)', pointerEvents:'none' }} />
+      <div style={{ position:'absolute', top:120, left:'8%', width:14, height:14, borderRadius:'50%', background:'rgba(255,180,0,0.5)', pointerEvents:'none' }} />
+
+      <div style={{ position:'relative', maxWidth:1120, margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(330px,1fr))', gap:'clamp(36px,5vw,72px)', alignItems:'center' }}>
         {/* Left */}
-        <div className="order-2 md:order-1">
-          <p className="mb-4 text-xs font-medium uppercase tracking-widest text-green-main">ChromaWay ONE</p>
-          <h1 className="mb-6 whitespace-pre-line text-4xl font-bold leading-tight text-ink sm:text-5xl md:text-[3.5rem]">
-            {hero.catch}
+        <div>
+          <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#EAF4EF', color:'#2E7D5B', fontSize:13, fontWeight:700, padding:'7px 14px', borderRadius:999, marginBottom:24 }}>
+            <span style={{ width:7, height:7, borderRadius:'50%', background:'#2E7D5B', display:'inline-block' }} />
+            店舗のデジタル担当
+          </div>
+          <h1 style={{ fontSize:'clamp(34px,5.2vw,54px)', lineHeight:1.25, fontWeight:900, letterSpacing:'-0.01em', margin:'0 0 22px' }}>
+            店舗運営を、<br />もっと<span style={{ color:'#2E7D5B' }}>シンプル</span>に。
           </h1>
-          <p className="mb-4 whitespace-pre-line text-base leading-relaxed text-sub">
-            {hero.sub}
+          <p style={{ fontSize:'clamp(16px,1.7vw,19px)', color:'#555', margin:'0 0 14px', maxWidth:'30em' }}>
+            ホームページ・LINE・予約管理・保守まで。<br />デジタルのことは、すべてChromaWayにお任せください。
           </p>
-          <p className="mb-8 inline-block rounded-full border border-green-main/30 bg-green-pale px-4 py-1.5 text-sm font-medium text-green-main">
-            {hero.note}
+          <p style={{ fontSize:15, color:'#777', margin:'0 0 34px' }}>
+            月額<span style={{ fontFamily:'Montserrat,sans-serif', fontWeight:700, color:'#222', fontSize:18, margin:'0 2px' }}>39,800</span>円で、店舗のデジタル担当に。
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="#contact"
-              className="flex items-center justify-center gap-2 rounded-full bg-green-main px-7 py-3.5 font-medium text-white shadow-lg shadow-green-main/25 transition hover:bg-green-light">
-              💬 {hero.cta1}
+          <div style={{ display:'flex', flexWrap:'wrap', gap:14 }}>
+            <a href="#contact" style={{ display:'inline-flex', alignItems:'center', justifyContent:'space-between', gap:14, background:'#FFB400', color:'#222', fontWeight:700, fontSize:16, padding:'16px 26px', borderRadius:12, textDecoration:'none', boxShadow:'0 8px 22px rgba(255,180,0,0.28)', minWidth:188 }}>
+              無料相談する<span style={{ color:'#222', fontSize:15, fontWeight:700 }}>›</span>
             </a>
-            <a href="#services"
-              className="flex items-center justify-center gap-2 rounded-full border border-green-main px-7 py-3.5 font-medium text-green-main transition hover:bg-green-pale">
-              📄 {hero.cta2}
+            <a href="#service" style={{ display:'inline-flex', alignItems:'center', justifyContent:'space-between', gap:14, background:'#fff', color:'#222', fontWeight:700, fontSize:16, padding:'16px 24px', borderRadius:12, textDecoration:'none', border:'1px solid #dcdcdc', minWidth:188 }}>
+              サービス資料を見る<span style={{ color:'#888', fontSize:15, fontWeight:700 }}>›</span>
             </a>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {hero.badges.map((b) => (
-              <span key={b} className="flex items-center gap-1.5 text-xs text-sub">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-main text-[10px] text-white">✓</span>
-                {b}
-              </span>
+          <div style={{ display:'flex', flexWrap:'wrap', gap:24, marginTop:34 }}>
+            {['窓口はひとつだけ','毎月改善','IT知識ゼロでもOK'].map(b => (
+              <div key={b} style={{ display:'flex', alignItems:'center', gap:9, color:'#666', fontSize:13.5, fontWeight:500 }}>
+                <span style={{ color:'#2E7D5B', fontWeight:900 }}>✓</span>{b}
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Right – image area */}
-        <div className="order-1 relative md:order-2">
-          <div className="relative mx-auto max-w-sm md:max-w-none">
-            {/* Hero image */}
-            <div className="overflow-hidden rounded-3xl bg-green-pale">
-              <img
-                src="/assets/hero-owner.jpg"
-                alt="店舗オーナー"
-                className="h-80 w-full object-cover md:h-96"
-                onError={(e) => {
-                  const t = e.currentTarget
-                  t.style.display = 'none'
-                  t.parentElement!.classList.add('flex', 'items-center', 'justify-center')
-                  t.parentElement!.innerHTML = '<span class="text-6xl">🏪</span>'
-                }}
-              />
-            </div>
-
-            {/* Floating card 1 */}
-            <div className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-xl">
-              <p className="text-xs text-sub">{hero.card1.label}</p>
-              <p className="font-num text-2xl font-bold text-green-main">{hero.card1.value}</p>
-              <p className="text-xs text-sub">{hero.card1.sub}</p>
-            </div>
-
-            {/* Floating card 2 */}
-            <div className="absolute -top-4 -right-4 rounded-2xl bg-white p-3 shadow-xl">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#06C755] text-white text-xs font-bold">L</span>
-                <div>
-                  <p className="text-xs font-medium text-ink">{hero.card2.label}</p>
-                  <p className="text-[10px] text-sub">{hero.card2.sub}</p>
-                </div>
-              </div>
-              <svg className="mt-2 h-8 w-full" viewBox="0 0 100 32">
-                <polyline points="0,28 20,22 40,18 60,12 80,8 100,4" fill="none" stroke="#2E7D5B" strokeWidth="2" />
-              </svg>
-            </div>
-
-            {/* Floating card 3 */}
-            <div className="absolute right-4 bottom-12 rounded-2xl bg-white p-3 shadow-xl">
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🌐</span>
-                <div>
-                  <p className="text-xs font-medium text-ink">{hero.card3.label}</p>
-                  <p className="text-[10px] text-sub">{hero.card3.sub}</p>
-                </div>
-              </div>
+        {/* Right – hero image */}
+        <div style={{ position:'relative' }}>
+          <div style={{ height:'clamp(360px,44vw,540px)', borderRadius:20, overflow:'hidden', boxShadow:'0 30px 60px rgba(46,125,91,0.14)', border:'1px solid #e7e7e7' }}>
+            <img src="/assets/hero.png" alt="店舗で接客するオーナー" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} />
+          </div>
+          {/* Floating card */}
+          <div style={{ position:'absolute', bottom:-20, left:-16, background:'#fff', borderRadius:14, boxShadow:'0 18px 40px rgba(0,0,0,0.12)', padding:'13px 18px', display:'flex', alignItems:'center', gap:12, border:'1px solid #f0f0f0' }}>
+            <span style={{ width:40, height:40, borderRadius:11, background:'#06C755', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:800, fontFamily:'Montserrat,sans-serif', letterSpacing:'0.02em' }}>LINE</span>
+            <div>
+              <div style={{ fontSize:12, color:'#999' }}>LINEで簡単予約</div>
+              <div style={{ fontWeight:700, fontSize:14 }}>本日 <span style={{ fontFamily:'Montserrat,sans-serif' }}>3</span>件 入りました</div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Stats bar */}
-      <div className="border-t border-gray-100 bg-bg-base">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-8 sm:grid-cols-4">
-          {[
-            { num: '100+', label: 'サポート店舗数' },
-            { num: '300+', label: '制作・運用実績' },
-            { num: '95%', label: '継続率' },
-            { num: '96%', label: 'お客様満足度' },
-          ].map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="font-num text-3xl font-bold text-green-main">{s.num}</p>
-              <p className="mt-1 text-xs text-sub">{s.label}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

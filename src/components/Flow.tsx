@@ -1,48 +1,28 @@
-import { flow } from '../data/content'
+import { funnel } from '../data/content'
+import { Icon } from '../Icons'
+
+const FG = '#2E7D5B'
 
 export default function Flow() {
   return (
-    <section className="bg-bg-base py-20">
-      <div className="mx-auto max-w-6xl px-5">
-        <p className="section-label mb-3 text-center">{flow.label}</p>
-        <h2 className="section-title mb-12 text-center">{flow.title}</h2>
-
-        {/* Mobile: vertical */}
-        <div className="flex flex-col items-center gap-0 md:hidden">
-          {flow.steps.map((s, i) => (
-            <div key={s.label} className="flex flex-col items-center">
-              <div className="flex h-16 w-64 items-center gap-4 rounded-2xl bg-white px-5 shadow-sm">
-                <span className="text-2xl">{s.icon}</span>
-                <span className="font-medium text-ink">{s.label}</span>
+    <section style={{ position:'relative', background:'linear-gradient(180deg,#F4FAF6 0%,#E9F4EE 100%)', color:'#1b2a23', padding:'clamp(64px,9vw,112px) 24px', overflow:'hidden' }}>
+      <div style={{ position:'absolute', top:-120, right:-120, width:360, height:360, borderRadius:'50%', background:'radial-gradient(circle,rgba(76,175,122,0.16),transparent 70%)', pointerEvents:'none' }} />
+      <div style={{ position:'absolute', bottom:-140, left:-100, width:320, height:320, borderRadius:'50%', background:'radial-gradient(circle,rgba(46,125,91,0.12),transparent 70%)', pointerEvents:'none' }} />
+      <div style={{ position:'relative', maxWidth:1120, margin:'0 auto' }}>
+        <p style={{ textAlign:'center', color:'#2E7D5B', fontWeight:700, fontSize:14, letterSpacing:'0.08em', margin:'0 0 12px' }}>FLOW</p>
+        <h2 style={{ textAlign:'center', fontSize:'clamp(26px,3.6vw,38px)', fontWeight:900, margin:'0 0 14px', letterSpacing:'-0.01em' }}>集客からリピートまで、<br />一つの仕組みに。</h2>
+        <p style={{ textAlign:'center', color:'#5c6b64', margin:'0 auto 56px', maxWidth:'36em' }}>単体のツールではなく、売上につながる一本の「導線」として設計します。</p>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(108px,1fr))', gap:10, maxWidth:760, margin:'0 auto' }}>
+          {funnel.map(f => (
+            <div key={f.num} style={{ position:'relative', background:'#fff', border:'1px solid #e2ece7', borderRadius:16, padding:'20px 12px 16px', textAlign:'center', boxShadow:'0 6px 18px rgba(46,125,91,0.07)' }}>
+              <div style={{ position:'absolute', top:10, left:12, fontFamily:'Montserrat,sans-serif', fontWeight:700, fontSize:11, color:'#bcd3c8' }}>{f.num}</div>
+              <div style={{ width:46, height:46, margin:'0 auto 10px', borderRadius:14, background:'#EAF4EF', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <Icon name={f.icon} color={FG} size={24} />
               </div>
-              {i < flow.steps.length - 1 && (
-                <div className="flex h-8 flex-col items-center justify-center">
-                  <div className="h-6 w-px border-l-2 border-dashed border-green-light" />
-                  <span className="text-green-main text-xs">↓</span>
-                </div>
-              )}
+              <div style={{ fontSize:13, fontWeight:700, color:'#2c3a33' }}>{f.label}</div>
             </div>
           ))}
         </div>
-
-        {/* Desktop: horizontal scroll */}
-        <div className="hidden md:flex items-center gap-0 overflow-x-auto pb-4">
-          {flow.steps.map((s, i) => (
-            <div key={s.label} className="flex items-center shrink-0">
-              <div className="flex flex-col items-center gap-2 rounded-2xl bg-white p-5 shadow-sm w-32">
-                <span className="text-3xl">{s.icon}</span>
-                <span className="text-center text-xs font-medium text-ink">{s.label}</span>
-              </div>
-              {i < flow.steps.length - 1 && (
-                <div className="flex items-center px-2">
-                  <div className="h-px w-6 border-t-2 border-dashed border-green-light" />
-                  <span className="text-green-main text-xs">›</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-xs text-sub">すべてのステップを ChromaWay がサポートします</p>
       </div>
     </section>
   )

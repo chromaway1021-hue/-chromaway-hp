@@ -1,25 +1,26 @@
-import { finalCta } from '../data/content'
-
 export default function FinalCTA() {
   return (
-    <section id="contact" className="bg-green-main py-24 text-white">
-      <div className="mx-auto max-w-3xl px-5 text-center">
-        <h2 className="mb-6 font-bold text-3xl leading-snug sm:text-4xl">{finalCta.title}</h2>
-        <p className="mb-10 whitespace-pre-line text-base leading-relaxed opacity-80">{finalCta.body}</p>
-        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <a href="mailto:chromaway.1021@gmail.com"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-green-main shadow-lg transition hover:bg-green-pale sm:w-auto">
-            💬 {finalCta.cta1}
+    <section id="contact" style={{ position:'relative', background:'linear-gradient(135deg,#2E7D5B,#236047)', color:'#fff', padding:'clamp(72px,10vw,120px) 24px', overflow:'hidden' }}>
+      <img src="/assets/hero.png" alt="" aria-hidden style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', opacity:0.18, mixBlendMode:'luminosity' }} />
+      <div style={{ position:'absolute', inset:0, background:'linear-gradient(135deg,rgba(46,125,91,0.82),rgba(35,96,71,0.9))' }} />
+      <div style={{ position:'relative', maxWidth:760, margin:'0 auto', textAlign:'center' }}>
+        <h2 style={{ fontSize:'clamp(28px,4.4vw,46px)', fontWeight:900, margin:'0 0 22px', letterSpacing:'-0.01em', lineHeight:1.3 }}>
+          あなたは、<br />お店に集中してください。
+        </h2>
+        <p style={{ fontSize:'clamp(16px,1.8vw,18px)', color:'#d4e8de', margin:'0 auto 40px', maxWidth:'30em' }}>
+          ホームページ、LINE、予約、保守。<br />デジタルのことは、すべてChromaWayが担当します。
+        </p>
+        <div style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:14 }}>
+          <a href="mailto:chromaway.1021@gmail.com" style={{ background:'#FFB400', color:'#222', fontWeight:700, fontSize:16, padding:'17px 34px', borderRadius:12, textDecoration:'none', boxShadow:'0 12px 30px rgba(0,0,0,0.2)' }}>
+            無料相談する
           </a>
-          <a href="#services"
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-white/40 px-8 py-4 font-medium text-white backdrop-blur transition hover:bg-white/10 sm:w-auto">
-            📄 {finalCta.cta2}
+          <a href="#service" style={{ background:'rgba(255,255,255,0.12)', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none', border:'1px solid rgba(255,255,255,0.3)' }}>
+            サービス資料を見る
+          </a>
+          <a href="#contact" style={{ background:'#06C755', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none' }}>
+            LINEで相談する
           </a>
         </div>
-        <a href="#"
-          className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#06C755]/60 bg-[#06C755]/20 px-8 py-3 text-sm font-medium text-white transition hover:bg-[#06C755]/30">
-          <span className="text-[#06C755]">LINE</span>{finalCta.cta3}
-        </a>
       </div>
     </section>
   )

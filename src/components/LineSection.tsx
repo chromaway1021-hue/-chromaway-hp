@@ -1,61 +1,27 @@
-import { lineSection } from '../data/content'
+import { lineUses } from '../data/content'
 
 export default function LineSection() {
   return (
-    <section className="bg-white py-20">
-      <div className="mx-auto max-w-6xl px-5">
-        <p className="section-label mb-3 text-center">{lineSection.label}</p>
-        <h2 className="section-title mb-6 text-center">{lineSection.title}</h2>
-        <p className="mx-auto mb-12 max-w-xl text-center text-sm leading-relaxed text-sub">{lineSection.body}</p>
-
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          {/* Features */}
-          <div className="grid grid-cols-2 gap-4">
-            {lineSection.features.map((f) => (
-              <div key={f} className="rounded-2xl border border-gray-100 bg-bg-base p-4">
-                <p className="text-sm font-medium text-ink">{f}</p>
+    <section style={{ background:'#fff', padding:'clamp(64px,9vw,108px) 24px' }}>
+      <div style={{ maxWidth:1120, margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(320px,1fr))', gap:'clamp(36px,5vw,64px)', alignItems:'center' }}>
+        <div>
+          <p style={{ color:'#2E7D5B', fontWeight:700, fontSize:14, letterSpacing:'0.08em', margin:'0 0 12px' }}>LINE</p>
+          <h2 style={{ fontSize:'clamp(26px,3.4vw,36px)', fontWeight:900, margin:'0 0 20px', letterSpacing:'-0.01em', lineHeight:1.3 }}>
+            LINEは、<br />リピーターを育てる場所。
+          </h2>
+          <p style={{ color:'#555', fontSize:16, margin:'0 0 22px', maxWidth:'30em' }}>
+            一度来てくれたお客様と、つながり続ける仕組みを作ります。
+          </p>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))', gap:10 }}>
+            {lineUses.map(l => (
+              <div key={l} style={{ background:'#F7F8F8', border:'1px solid #eef0ef', borderRadius:11, padding:'14px 16px', fontSize:14, fontWeight:600, color:'#333', display:'flex', alignItems:'center', gap:8 }}>
+                <span style={{ color:'#06C755' }}>●</span>{l}
               </div>
             ))}
           </div>
-
-          {/* LINE mockup */}
-          <div className="mx-auto w-64">
-            <div className="overflow-hidden rounded-3xl border-4 border-ink bg-[#06C755] shadow-2xl">
-              <div className="flex items-center justify-between px-4 py-2 bg-ink">
-                <span className="text-[10px] text-white">9:41</span>
-              </div>
-              {/* Header */}
-              <div className="bg-[#06C755] px-4 py-3 flex items-center gap-2">
-                <span className="text-white font-bold text-sm">ChromaWay サロン</span>
-              </div>
-              {/* Messages */}
-              <div className="bg-[#87CEAB]/20 p-3 space-y-2 min-h-40">
-                <div className="flex justify-start">
-                  <div className="rounded-2xl bg-white p-2 text-[10px] text-ink max-w-[75%] shadow-sm">
-                    ご来店ありがとうございました😊<br/>次回ご予約はこちらから↓
-                  </div>
-                </div>
-                <div className="flex justify-end">
-                  <div className="rounded-2xl bg-[#06C755] p-2 text-[10px] text-white max-w-[75%]">
-                    ありがとうございます！
-                  </div>
-                </div>
-                <div className="flex justify-start">
-                  <div className="rounded-2xl bg-white p-2 text-[10px] text-ink max-w-[75%] shadow-sm">
-                    🎁 次回10%OFFクーポン<br/>プレゼント中！
-                  </div>
-                </div>
-              </div>
-              {/* Rich menu */}
-              <div className="grid grid-cols-3 gap-px bg-gray-200">
-                {['予約する', 'クーポン', 'メニュー'].map((m) => (
-                  <div key={m} className="bg-white py-3 text-center text-[9px] font-medium text-ink">
-                    {m}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        </div>
+        <div style={{ order:-1, display:'flex', justifyContent:'center' }}>
+          <img src="/assets/line.png" alt="LINE リッチメニュー" style={{ width:'clamp(240px,72%,300px)', height:'auto', borderRadius:18, filter:'drop-shadow(0 28px 50px rgba(13,31,24,0.18))' }} />
         </div>
       </div>
     </section>
