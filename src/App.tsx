@@ -15,7 +15,7 @@ import Steps from './components/Steps'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
-import { industries } from './data/content'
+import { industries, LINE_URL } from './data/content'
 
 export default function App() {
   return (
@@ -60,7 +60,7 @@ export default function App() {
       {/* スマホ固定CTAバー */}
       <div className="mob-cta" style={{ display:'none', position:'fixed', bottom:0, left:0, right:0, zIndex:60, background:'rgba(255,255,255,0.94)', backdropFilter:'blur(12px)', borderTop:'1px solid #e6e6e6', padding:'10px 14px', paddingBottom:'calc(10px + env(safe-area-inset-bottom))', gap:10 }}>
         <a href="#contact" style={{ flex:2, textAlign:'center', background:'#FFB400', color:'#222', fontWeight:700, fontSize:15, padding:14, borderRadius:11, textDecoration:'none' }}>無料相談する</a>
-        <a href="#contact" style={{ flex:1, textAlign:'center', background:'#06C755', color:'#fff', fontWeight:700, fontSize:15, padding:14, borderRadius:11, textDecoration:'none' }}>LINE</a>
+        <a href={LINE_URL} target="_blank" rel="noopener noreferrer" style={{ flex:1, textAlign:'center', background:'#06C755', color:'#fff', fontWeight:700, fontSize:15, padding:14, borderRadius:11, textDecoration:'none' }}>LINE</a>
       </div>
     </div>
   )

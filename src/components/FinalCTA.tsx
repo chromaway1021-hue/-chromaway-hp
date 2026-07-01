@@ -1,3 +1,5 @@
+import { LINE_URL } from '../data/content'
+
 export default function FinalCTA() {
   return (
     <section id="contact" style={{ position:'relative', background:'linear-gradient(135deg,#2E7D5B,#236047)', color:'#fff', padding:'clamp(72px,10vw,120px) 24px', overflow:'hidden' }}>
@@ -17,7 +19,7 @@ export default function FinalCTA() {
           <a href="#service" style={{ background:'rgba(255,255,255,0.12)', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none', border:'1px solid rgba(255,255,255,0.3)' }}>
             サービス資料を見る
           </a>
-          <a href="#contact" style={{ background:'#06C755', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none' }}>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" style={{ background:'#06C755', color:'#fff', fontWeight:700, fontSize:16, padding:'17px 32px', borderRadius:12, textDecoration:'none' }}>
             LINEで相談する
           </a>
         </div>
