@@ -1,6 +1,6 @@
 // すべてのデータをここで管理
 
-export const LINE_URL = 'https://s.lmes.jp/landing-qr/2010561705-nUUIhsZc?uLand=7PXL8G'
+export const LINE_URL = 'https://s.lmes.jp/landing-qr/2010561705-nUUIhsZc?uLand=mNQYht'
 
 export const industries = ['美容室','エステサロン','ネイルサロン','整体・整骨院','リラクゼーション','パーソナルジム','個人サロン','小規模クリニック']
 
