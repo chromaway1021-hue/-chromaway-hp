@@ -18,13 +18,18 @@ const SHAPES: Record<string, Shape[]> = {
   repeat: [['path',{d:'M4 9a8 8 0 0 1 13-3.2L20 8.5'}],['path',{d:'M20 4v4.5h-4.5'}],['path',{d:'M20 15a8 8 0 0 1-13 3.2L4 15.5'}],['path',{d:'M4 20v-4.5h4.5'}]],
   target: [['circle',{cx:12,cy:12,r:9}],['circle',{cx:12,cy:12,r:5}],['circle',{cx:12,cy:12,r:1.3}]],
   shield: [['path',{d:'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z'}],['path',{d:'M9 12l2 2 4-4.5'}]],
+  window: [['rect',{x:3,y:5,width:18,height:14,rx:2}],['path',{d:'M3 9h18'}],['path',{d:'M6.5 7h.01M9 7h.01'}]],
+  wallet: [['rect',{x:2.5,y:6,width:19,height:12,rx:2}],['path',{d:'M16 12h2'}],['path',{d:'M2.5 10h13'}]],
+  hand: [['path',{d:'M8 11V5.5a1.5 1.5 0 0 1 3 0V11'}],['path',{d:'M11 11V4.5a1.5 1.5 0 0 1 3 0V11'}],['path',{d:'M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6H9.5a4 4 0 0 1-3-1.4L3.4 15A1.6 1.6 0 0 1 6 13l2 2'}]],
+  clock: [['circle',{cx:12,cy:12,r:9}],['path',{d:'M12 7v5l3.5 2'}]],
+  spark: [['path',{d:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18'}]],
 }
 
 export function Icon({ name, color = '#2E7D5B', size = 22 }: { name: string; color?: string; size?: number }) {
   const shapes = SHAPES[name] || []
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
-      stroke={color} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
       {shapes.map(([tag, attrs], i) =>
         React.createElement(tag, { key: i, ...attrs })
       )}

@@ -1,22 +1,30 @@
 import { voices } from '../data/content'
+import voice1 from '../assets/voice-1.png'
+import voice2 from '../assets/voice-2.png'
+import voice3 from '../assets/voice-3.png'
+
+const R = "'M PLUS Rounded 1c',sans-serif"
+const MS = "'Montserrat',sans-serif"
+const IMGS = [voice1, voice2, voice3]
 
 export default function Voices() {
   return (
-    <section style={{ background:'#F7F8F8', padding:'clamp(64px,9vw,108px) 24px' }}>
-      <div style={{ maxWidth:1120, margin:'0 auto' }}>
-        <p style={{ textAlign:'center', color:'#2E7D5B', fontWeight:700, fontSize:14, letterSpacing:'0.08em', margin:'0 0 12px' }}>VOICE</p>
-        <h2 style={{ textAlign:'center', fontSize:'clamp(26px,3.6vw,38px)', fontWeight:900, margin:'0 0 50px', letterSpacing:'-0.01em' }}>導入した店舗オーナーの声。</h2>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))', gap:20 }}>
-          {voices.map(v => (
-            <div key={v.name} className="voice-card" style={{ position:'relative', background:'#fff', border:'1px solid #ececec', borderRadius:18, padding:'34px 28px 30px', boxShadow:'0 2px 14px rgba(0,0,0,0.03)' }}>
-              <div style={{ fontFamily:'Georgia,serif', fontSize:46, lineHeight:1, color:'#cfe6da', margin:'0 0 6px', height:26 }}>"</div>
-              <p style={{ margin:'0 0 22px', fontSize:15.5, color:'#333', lineHeight:1.85 }}>"{v.quote}"</p>
-              <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-                <img src={v.img} alt={v.name} style={{ width:48, height:48, borderRadius:'50%', objectFit:'cover', objectPosition:'center top', flex:'none', border:'1px solid #e2e2e2' }}
-                  onError={e => { e.currentTarget.style.display='none' }} />
+    <section style={{ background:'#F4FAF6', padding:'clamp(60px,8vw,100px) 22px' }}>
+      <div style={{ maxWidth:1140, margin:'0 auto' }}>
+        <p style={{ textAlign:'center', fontFamily:MS, fontWeight:800, letterSpacing:'0.14em', color:'#4CAF7A', margin:'0 0 10px' }}>VOICE</p>
+        <h2 style={{ textAlign:'center', fontFamily:R, fontWeight:900, fontSize:'clamp(27px,4.2vw,50px)', margin:'0 0 50px', color:'#1b2a23' }}>
+          導入した店舗オーナーの<span style={{ color:'#E8621F' }}>声</span>
+        </h2>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))', gap:22 }}>
+          {voices.map((v, i) => (
+            <div key={v.name} className="lift" style={{ position:'relative', background:'#fff', borderRadius:20, padding:'36px 30px 30px', boxShadow:'0 8px 22px rgba(46,125,91,0.07)' }}>
+              <div style={{ fontFamily:'Georgia,serif', fontSize:56, lineHeight:1, color:'#F5A623', height:30 }}>“</div>
+              <p style={{ margin:'0 0 24px', fontSize:15.5, color:'#33413b', lineHeight:1.85, fontWeight:500 }}>{v.quote}</p>
+              <div style={{ display:'flex', alignItems:'center', gap:14 }}>
+                <img src={IMGS[i]} alt={v.name} style={{ width:52, height:52, borderRadius:'50%', objectFit:'cover', objectPosition:'center top' }} />
                 <div>
-                  <div style={{ fontWeight:700, fontSize:14.5 }}>{v.name}</div>
-                  <div style={{ fontSize:12.5, color:'#888' }}>{v.role}</div>
+                  <div style={{ fontFamily:R, fontWeight:800, fontSize:15 }}>{v.name}</div>
+                  <div style={{ fontSize:12.5, color:'#889' }}>{v.role}</div>
                 </div>
               </div>
             </div>

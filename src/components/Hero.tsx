@@ -1,60 +1,45 @@
+import hero from '../assets/hero.png'
+
+const R = "'M PLUS Rounded 1c',sans-serif"
+const MS = "'Montserrat',sans-serif"
+
 export default function Hero() {
   return (
-    <section style={{ position:'relative', background:'linear-gradient(180deg,#F7F8F8 0%,#FFFFFF 100%)', padding:'clamp(56px,9vw,104px) 24px', overflow:'hidden' }}>
-      <a id="top" />
-      {/* Dot grid */}
-      <div style={{ position:'absolute', inset:0, backgroundImage:'radial-gradient(#d2e2da 1.2px,transparent 1.2px)', backgroundSize:'22px 22px', opacity:0.6, maskImage:'radial-gradient(120% 80% at 50% 20%,#000,transparent 75%)', WebkitMaskImage:'radial-gradient(120% 80% at 50% 20%,#000,transparent 75%)', pointerEvents:'none' }} />
-      {/* Glow circles */}
-      <div style={{ position:'absolute', top:-160, right:-120, width:420, height:420, borderRadius:'50%', background:'radial-gradient(circle,rgba(76,175,122,0.16),transparent 70%)', pointerEvents:'none' }} />
-      <div style={{ position:'absolute', top:-40, left:-110, width:360, height:360, borderRadius:'50%', background:'radial-gradient(circle,rgba(46,125,91,0.12),transparent 70%)', pointerEvents:'none' }} />
-      <div style={{ position:'absolute', top:34, right:'18%', width:64, height:64, borderRadius:18, background:'linear-gradient(135deg,rgba(76,175,122,0.18),rgba(46,125,91,0.08))', transform:'rotate(14deg)', pointerEvents:'none' }} />
-      <div style={{ position:'absolute', top:120, left:'8%', width:14, height:14, borderRadius:'50%', background:'rgba(255,180,0,0.5)', pointerEvents:'none' }} />
-
-      <div style={{ position:'relative', maxWidth:1120, margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(330px,1fr))', gap:'clamp(36px,5vw,72px)', alignItems:'center' }}>
-        {/* Left */}
-        <div>
-          <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#EAF4EF', color:'#2E7D5B', fontSize:13, fontWeight:700, padding:'7px 14px', borderRadius:999, marginBottom:24 }}>
-            <span style={{ width:7, height:7, borderRadius:'50%', background:'#2E7D5B', display:'inline-block' }} />
-            店舗のデジタル担当
+    <section style={{ position:'relative', background:'linear-gradient(160deg,#F0F8F3 0%,#FFFFFF 55%)', padding:'clamp(44px,6vw,72px) 22px clamp(56px,7vw,88px)', overflow:'hidden' }}>
+      <div style={{ position:'absolute', top:-140, right:-120, width:440, height:440, borderRadius:'50%', background:'radial-gradient(circle,rgba(76,175,122,0.16),transparent 70%)', pointerEvents:'none' }} />
+      <div className="hero-grid" style={{ position:'relative', maxWidth:1140, margin:'0 auto', display:'grid', gridTemplateColumns:'1.02fr 0.98fr', gridTemplateAreas:"'head media' 'body media'", gap:'clamp(20px,3vw,56px) clamp(28px,4vw,56px)', alignItems:'center' }}>
+        <div style={{ gridArea:'head' }}>
+          {/* 吹き出し */}
+          <div style={{ position:'relative', display:'inline-block', marginBottom:22 }}>
+            <div style={{ background:'#E8621F', color:'#fff', fontFamily:R, fontWeight:800, fontSize:'clamp(18px,2.4vw,24px)', padding:'11px 26px', borderRadius:12, letterSpacing:'0.02em' }}>こんな店舗にぴったり！</div>
+            <div style={{ position:'absolute', bottom:-7, left:38, width:18, height:18, background:'#E8621F', transform:'rotate(45deg)' }} />
           </div>
-          <h1 style={{ fontSize:'clamp(34px,5.2vw,54px)', lineHeight:1.25, fontWeight:900, letterSpacing:'-0.01em', margin:'0 0 22px' }}>
-            店舗運営を、<br />もっと<span style={{ color:'#2E7D5B' }}>シンプル</span>に。
+          <h1 style={{ fontFamily:R, fontWeight:900, fontSize:'clamp(38px,6vw,68px)', lineHeight:1.16, letterSpacing:'-0.01em', margin:0, color:'#1b2a23' }}>
+            デジタルのすべて<br />
+            <span style={{ background:'linear-gradient(180deg,#F5A623,#E8621F)', WebkitBackgroundClip:'text', backgroundClip:'text', color:'transparent' }}>まるっと</span>お任せ
           </h1>
-          <p style={{ fontSize:'clamp(16px,1.7vw,19px)', color:'#555', margin:'0 0 14px', maxWidth:'30em' }}>
-            ホームページ・LINE・予約管理・保守まで。<br />デジタルのことは、すべてChromaWayにお任せください。
-          </p>
-          <p style={{ fontSize:15, color:'#777', margin:'0 0 34px' }}>
-            月額<span style={{ fontFamily:'Montserrat,sans-serif', fontWeight:700, color:'#222', fontSize:18, margin:'0 2px' }}>39,800</span>円で、店舗のデジタル担当に。
-          </p>
-          <div style={{ display:'flex', flexWrap:'wrap', gap:14 }}>
-            <a href="#contact" style={{ display:'inline-flex', alignItems:'center', justifyContent:'space-between', gap:14, background:'#FFB400', color:'#222', fontWeight:700, fontSize:16, padding:'16px 26px', borderRadius:12, textDecoration:'none', boxShadow:'0 8px 22px rgba(255,180,0,0.28)', minWidth:188 }}>
-              無料相談する<span style={{ color:'#222', fontSize:15, fontWeight:700 }}>›</span>
-            </a>
-            <a href="#service" style={{ display:'inline-flex', alignItems:'center', justifyContent:'space-between', gap:14, background:'#fff', color:'#222', fontWeight:700, fontSize:16, padding:'16px 24px', borderRadius:12, textDecoration:'none', border:'1px solid #dcdcdc', minWidth:188 }}>
-              サービス資料を見る<span style={{ color:'#888', fontSize:15, fontWeight:700 }}>›</span>
-            </a>
+        </div>
+        <div style={{ gridArea:'body' }}>
+          <div style={{ display:'flex', flexWrap:'nowrap', gap:8, alignItems:'center', marginBottom:24 }}>
+            <span style={{ background:'#2E7D5B', color:'#fff', fontFamily:R, fontWeight:800, fontSize:'clamp(16px,2.6vw,30px)', padding:'6px 14px', borderRadius:10, whiteSpace:'nowrap' }}>HP・LINE・予約管理</span>
+            <span style={{ fontFamily:R, fontWeight:900, fontSize:'clamp(15px,2.6vw,32px)', color:'#1b2a23', whiteSpace:'nowrap' }}>を月額まるごと代行。</span>
           </div>
-          <div style={{ display:'flex', flexWrap:'wrap', gap:24, marginTop:34 }}>
-            {['窓口はひとつだけ','毎月改善','IT知識ゼロでもOK'].map(b => (
-              <div key={b} style={{ display:'flex', alignItems:'center', gap:9, color:'#666', fontSize:13.5, fontWeight:500 }}>
-                <span style={{ color:'#2E7D5B', fontWeight:900 }}>✓</span>{b}
-              </div>
-            ))}
+          <p style={{ fontSize:'clamp(15px,1.7vw,18px)', color:'#556', margin:'0 0 28px', maxWidth:'28em', fontWeight:500 }}>
+            「更新できない」「相談先がない」をぜんぶ解決。<strong style={{ color:'#2E7D5B' }}>あなたのお店のデジタル担当</strong>として、私たちが継続サポートします。
+          </p>
+          <div style={{ display:'flex', flexWrap:'nowrap', gap:12, marginBottom:22 }}>
+            <a href="#contact" style={{ flex:1, display:'inline-flex', alignItems:'center', justifyContent:'center', gap:8, background:'linear-gradient(135deg,#FFB400,#FF8A00)', color:'#3a2a00', fontFamily:R, fontWeight:900, fontSize:'clamp(15px,2vw,20px)', padding:'18px 20px', borderRadius:14, textDecoration:'none', boxShadow:'0 12px 26px rgba(255,138,0,0.32)', whiteSpace:'nowrap' }}>まずは無料相談 <span style={{ fontSize:18 }}>►</span></a>
+            <a href="#service" style={{ flex:1, display:'inline-flex', alignItems:'center', justifyContent:'center', gap:10, background:'#fff', color:'#2E7D5B', fontFamily:R, fontWeight:800, fontSize:'clamp(14px,1.9vw,19px)', padding:'18px 18px', borderRadius:14, textDecoration:'none', border:'2px solid #2E7D5B', whiteSpace:'nowrap' }}>サービスを見る</a>
+          </div>
+          <div style={{ display:'inline-flex', alignItems:'center', gap:14, background:'#fff', border:'1px solid #e3ece8', borderRadius:14, padding:'12px 20px', boxShadow:'0 6px 18px rgba(46,125,91,0.06)' }}>
+            <span style={{ fontFamily:R, fontWeight:800, fontSize:15, color:'#556' }}>月額</span>
+            <span style={{ fontFamily:MS, fontWeight:800, fontSize:'clamp(28px,4vw,40px)', color:'#2E7D5B', lineHeight:1 }}>¥39,800</span>
+            <span style={{ background:'#FFEFD1', color:'#B26A00', fontWeight:900, fontSize:13, padding:'5px 12px', borderRadius:999 }}>初期費用0円・縛りなし</span>
           </div>
         </div>
-
-        {/* Right – hero image */}
-        <div style={{ position:'relative' }}>
-          <div style={{ height:'clamp(360px,44vw,540px)', borderRadius:20, overflow:'hidden', boxShadow:'0 30px 60px rgba(46,125,91,0.14)', border:'1px solid #e7e7e7' }}>
-            <img src="/assets/hero.png" alt="店舗で接客するオーナー" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} />
-          </div>
-          {/* Floating card */}
-          <div style={{ position:'absolute', bottom:-20, left:-16, background:'#fff', borderRadius:14, boxShadow:'0 18px 40px rgba(0,0,0,0.12)', padding:'13px 18px', display:'flex', alignItems:'center', gap:12, border:'1px solid #f0f0f0' }}>
-            <span style={{ width:40, height:40, borderRadius:11, background:'#06C755', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:800, fontFamily:'Montserrat,sans-serif', letterSpacing:'0.02em' }}>LINE</span>
-            <div>
-              <div style={{ fontSize:12, color:'#999' }}>LINEで簡単予約</div>
-              <div style={{ fontWeight:700, fontSize:14 }}>本日 <span style={{ fontFamily:'Montserrat,sans-serif' }}>3</span>件 入りました</div>
-            </div>
+        <div style={{ gridArea:'media', position:'relative' }}>
+          <div style={{ borderRadius:22, overflow:'hidden', boxShadow:'0 30px 60px rgba(46,125,91,0.18)', border:'5px solid #fff', height:'clamp(300px,44vw,520px)' }}>
+            <img src={hero} alt="店舗で接客するオーナー" style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'70% 30%', display:'block' }} />
           </div>
         </div>
       </div>
